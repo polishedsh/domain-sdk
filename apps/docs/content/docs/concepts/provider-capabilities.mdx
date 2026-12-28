@@ -9,7 +9,7 @@ if (domains.capabilities.explicitVerification) {
 }
 ```
 
-Basic `add`, `get`, `refresh`, and `remove` do not require capability checks. Calling an unsupported optional operation throws `UNSUPPORTED_OPERATION` with the provider ID; see the [platform capability breakdown](../providers/index.mdx) for what each adapter supports.
+Basic `add`, `get`, `refresh`, and `remove` do not require capability checks. Calling an [unsupported optional operation](../api-reference/domain-client.mdx) throws `UNSUPPORTED_OPERATION` with the provider ID; see the [platform capability breakdown](../providers/index.mdx) for what each adapter supports.
 
 [`createSubdomainClient`](../api-reference/create-subdomain-client.mdx) exposes the same wildcard check as `supportsWildcard` (walked through in [the managed subdomains guide](../guides/managed-subdomains.mdx)). Its `provisionWildcard` methods fail with `UNSUPPORTED_OPERATION` before calling a provider that cannot attach wildcard hostnames.
 

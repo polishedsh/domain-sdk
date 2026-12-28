@@ -3,6 +3,10 @@ title: DomainClient
 description: "DomainClient reference: add, get, refresh, list, verify, remove, and waitUntilActive for customer custom domains, with normalized results on every provider."
 ---
 
+`createDomainClient()` returns a server-side `DomainClient` for one hosting provider. Use `get(hostname)` or `refresh(hostname)` to check a hostname once, or [poll until it becomes active](./wait-until-active.mdx) with `waitUntilActive(hostname)`.
+
+Before calling `verify(hostname)`, check `explicitVerification` in `client.capabilities`. The [Vercel, Render and bunny.net adapters](/docs/providers) support this step. Cloudflare for SaaS, Railway and Netlify reject the call with `UNSUPPORTED_OPERATION`.
+
 | Member                                | Returns      | Behavior                                 |
 | ------------------------------------- | ------------ | ---------------------------------------- |
 | `provider`                            | `string`     | Stable provider ID.                      |
